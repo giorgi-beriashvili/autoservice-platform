@@ -10,7 +10,7 @@ from rest_framework.exceptions import ValidationError
 from .models import Service, Master, Booking
 from users.models import Autoservice
 from .serializers import ServiceSerializer, MasterSerializer, BookingSerializer
-
+from .permissions import IsOwnerOrReadOnly
 
 # Create your views here.
 
@@ -28,6 +28,7 @@ class ServiceViewSet(viewsets.ModelViewSet):
     search_fields = ['name', 'description']
     ordering_fields = ['name', 'price', 'duration_min']
     pagination_class = ServicePagination
+    permission_classes = [IsOwnerOrReadOnly]
     
     def perform_create(self, serializer):
         autoservice = Autoservice.objects.get(owner=self.request.user)
@@ -47,6 +48,7 @@ class ServiceViewSet(viewsets.ModelViewSet):
                 return Service.objects.none()
             
         return Service.objects.all()
+    
 
 class MasterViewSet(viewsets.ModelViewSet):
     queryset = Master.objects.all()
