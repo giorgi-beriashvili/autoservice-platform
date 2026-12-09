@@ -21,6 +21,8 @@ services:
       - db
     environment:
       - DATABASE_URL=postgres://autoservice_user:autoservice_password@db:5432/autoservice_db
+    env_file:
+      - .env
 
 volumes:
   postgres_data:
