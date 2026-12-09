@@ -22,3 +22,9 @@
 - ✅ Разобрался: `get()` бросает `DoesNotExist`, 401 vs 403, `has_permission` vs `has_object_permission`.
 - ⬜ Не проверено: чужой владелец делает PUT/DELETE на чужую услугу (ожидаю 403 от `has_object_permission`).
 - ⬜ Следующий шаг: `.gitignore` и `SECRET_KEY` в `.env`, автотест на 403 для клиента, права и изоляция для мастеров и записей.
+
+## 2026-12-09
+- ✅ SECRET_KEY вынесен в `.env`, подключён через `env_file` в docker-compose.
+- ⬜ Добавить `.env.example` и README.
+- ⬜ Вынести DEBUG и ALLOWED_HOSTS в окружение.
+- ⬜ Бонус-проверка: чужой владелец делает PUT/DELETE.
