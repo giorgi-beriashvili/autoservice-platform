@@ -94,6 +94,9 @@ def test_multitenancy():
 
 @pytest.mark.django_db
 def test_race_condition():
+    now = timezone.now()
+    test_date = (now + timedelta(days=1)).date()
+    
     user = User.objects.create_user(username="test_user_1", password="testpass")
     
     auto = Autoservice.objects.create(name="Test_Service_1",
@@ -116,7 +119,7 @@ def test_race_condition():
                                        client=user,
                                        service=service,
                                        master=master,
-                                       date=date(2026, 11, 23),
+                                       date=test_date,
                                        start_time=time(19, 30),
                                        end_time=time(20, 00),
                                        price=90.00,
@@ -129,7 +132,7 @@ def test_race_condition():
     data = {
         "service": service.id,
         "master": master.id,
-        "date": "2026-11-23",
+        "date": test_date,
         "start_time": "19:45:00",
         "end_time": "20:15:00",
         "status": "pending"
@@ -194,3 +197,25 @@ def test_boundary_race_condition():
     
     assert response.status_code == 201
     assert Booking.objects.count() == 2
+    
+    
+@pytest.mark.django_db
+def test_client_services_request():
+    user = User.objects.create_user(username='test_user',
+                               password='test_password')
+    user.profile.role = 'client'
+    user.profile.save()
+    
+    client = APIClient()
+    client.force_authenticate(user=user)
+    
+    data = {"name" : "test_name",
+            "price" : 100,
+            "duration_min" : 90
+            }
+    
+    response = client.post("/api/services/", data)
+    
+    assert response.status_code == 403
+    assert Service.objects.count() == 0
+    
