@@ -33,3 +33,17 @@
 - ✅ Добавил `.env.example` в `backend`, чтобы проект можно было запустить на другом устройстве.
 - ✅ Поправил `.gitignore`: правило `.env.*` игнорировало и пример, добавил исключение `!.env.example`.
 - ⬜ Добавить README.
+
+## 2026-12-12
+- ✅ Запустил pytest, 1 из 4 падал: `test_race_condition` (жёсткая дата в прошлом).
+- ✅ Заменил жёсткую дату на `now + timedelta(days=1)`, все 4 теста проходят.
+- ⬜ Переименовать `test_race_condition` в `test_overlapping_booking_rejected`.
+- ⬜ Исправить `test_can_cancel_false_less_than_2_hours` (дата и время от одного datetime).
+- ⬜ Тесты на права: клиент получает 403, чужой владелец не меняет чужую услугу.
+
+## 2026-12-13
+- ✅ Тест на права: клиент получает 403 при POST /api/services/, услуга не создаётся.
+- ✅ Проверил тест на прочность: без `permission_classes` он падает с `Autoservice.DoesNotExist`.
+- ⬜ Переименовать `test_race_condition` в `test_overlapping_booking_rejected`.
+- ⬜ Исправить `test_can_cancel_false_less_than_2_hours` (дата и время от одного datetime).
+- ⬜ Тест: чужой владелец не может изменить или удалить чужую услугу (`has_object_permission`).
