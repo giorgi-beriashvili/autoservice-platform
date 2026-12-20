@@ -219,3 +219,40 @@ def test_client_services_request():
     assert response.status_code == 403
     assert Service.objects.count() == 0
     
+
+@pytest.mark.django_db
+def test_owner_cannot_delete_foreign_service():
+    user_1 = User.objects.create_user(username='test_name_1', password='testpass')
+    user_2 = User.objects.create_user(username='test_name_2', password='testpass')
+    
+    user_1.profile.role = 'owner'
+    user_1.profile.save()
+    
+    user_2.profile.role = 'owner'
+    user_2.profile.save()
+    
+    autoservice_A = Autoservice.objects.create(name="Test_Service_1",
+                                                owner=user_1,
+                                                address="Test Address",
+                                                phone='12345678')
+    
+    autoservice_B = Autoservice.objects.create(name="Test_Service_2",
+                                                owner=user_2,
+                                                address="Test Address",
+                                                phone='12345679')
+    
+    service_A = Service.objects.create(autoservice=autoservice_A,
+                                     name="Test_owner 1",
+                                     price=67.00,
+                                     duration_min=30)
+    
+    client = APIClient()
+    client.force_authenticate(user=user_2)
+    
+    response = client.delete(f"/api/services/{service_A.id}/")
+    
+    assert response.status_code == 404
+    assert Service.objects.filter(id=service_A.id).exists()
+                                       
+                                               
+    
