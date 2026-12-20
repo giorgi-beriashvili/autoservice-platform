@@ -47,3 +47,10 @@
 - ⬜ Переименовать `test_race_condition` в `test_overlapping_booking_rejected`.
 - ⬜ Исправить `test_can_cancel_false_less_than_2_hours` (дата и время от одного datetime).
 - ⬜ Тест: чужой владелец не может изменить или удалить чужую услугу (`has_object_permission`).
+
+## 2026-12-20
+- ✅ Тест: чужой владелец не может удалить услугу (404 благодаря изоляции в `get_queryset`).
+- ✅ Проверил на прочность: при `all()` тест получает 403 от `has_object_permission`, значит два слоя защиты работают.
+- ⬜ Исправить `SECRET_KEY` без `$` в `.env` (предупреждения `tc`, `d2lb`).
+- ⬜ Переименовать `test_race_condition`, исправить `test_can_cancel_false_less_than_2_hours`.
+- ⬜ Изоляция мастеров и записей, исправить создание записи клиентом.
